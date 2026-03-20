@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pond Photosynthesis Virtual Lab</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #e6f2ff;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #2a7f62;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 65%;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .result {
+        font-size: 20px;
+        margin-top: 20px;
+        color: #1f4e79;
+    }
+
+    input {
+        width: 60%;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌿 Pond Photosynthesis Virtual Lab</h1>
+
+<div class="container">
+
+<p><strong>Real-World Scenario:</strong><br>
+You are studying an aquatic plant (Elodea) in a pond. You will investigate how sunlight intensity affects oxygen production during photosynthesis.</p>
+
+<p><strong>Objective:</strong><br>
+Determine how light intensity impacts the rate of oxygen production in an aquatic plant.</p>
+
+<hr>
+
+<label>🌞 Light Intensity (%):</label><br><br>
+<input type="range" min="0" max="100" value="50" id="light" oninput="runExperiment()">
+<p id="lightValue">50%</p>
+
+<br>
+
+<label>🌡️ Water Temperature (°C):</label><br><br>
+<input type="range" min="5" max="35" value="20" id="temp" oninput="runExperiment()">
+<p id="tempValue">20°C</p>
+
+<div class="result">
+<p><strong>💧 Oxygen Production Rate:</strong></p>
+<p id="output">8 mL/min</p>
+</div>
+
+</div>
+
+<script>
+function runExperiment() {
+
+    let light = document.getElementById("light").value;
+    let temp = document.getElementById("temp").value;
+
+    document.getElementById("lightValue").innerText = light + "%";
+    document.getElementById("tempValue").innerText = temp + "°C";
+
+    let lightFactor = light / 100;
+
+    let tempFactor;
+    if (temp < 10) tempFactor = 0.3;
+    else if (temp < 20) tempFactor = 0.7;
+    else if (temp <= 25) tempFactor = 1;
+    else if (temp <= 30) tempFactor = 0.8;
+    else tempFactor = 0.5;
+
+    let rate = Math.round((lightFactor * 15) * tempFactor);
+
+    document.getElementById("output").innerText = rate + " mL/min";
+}
+</script>
+
+</body>
+</html>
